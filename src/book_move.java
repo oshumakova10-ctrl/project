@@ -79,7 +79,7 @@
 //        bookY1 = 147; //137
 //        setSize(1795, 896);
 //        setVisible(true);
-////        addKeyListener(kl);
+/////        addKeyListener(kl);
 //        addMouseListener(ml);
 //        JPanel panel = new JPanel()
 //        {
