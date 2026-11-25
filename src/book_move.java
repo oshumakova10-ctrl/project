@@ -1,119 +1,90 @@
-//import javax.imageio.ImageIO;
-//import javax.swing.*;
-//import java.awt.*;
-//import java.awt.event.MouseEvent;
-//import java.awt.event.MouseListener;
-//import java.awt.image.BufferedImage;
-//import java.io.File;
-//
-////public class book_move {
-////}
-//
-//public class book_move extends JFrame {
-//    public BufferedImage book;
-//    public int bookY1;
-//    boolean go=true;
-//
-//    Timer time = new Timer(10);
-//
-//    MouseListener ml = new MouseListener() {
-//        @Override
-//        public void mouseClicked(MouseEvent e) {
-//            int a=e.getX();
-//            int b=e.getY();
-//            System.out.println(a + " " + b);
-//
-//        }
-//        ////43
-//
-//        @Override
-//        public void mousePressed(MouseEvent e) {    }
-//
-//        @Override
-//        public void mouseReleased(MouseEvent e) {      }
-//
-//        @Override
-//        public void mouseEntered(MouseEvent e) {        }
-//
-//        @Override
-//        public void mouseExited(MouseEvent e) {     }
-//
-//    };
-//
-////    public static int move()
-////    {
-////        while (getY() > constant.bookY + 43) {
-////            bookY1 += 5;
-////            time.start();
-////            repaint();
-////        }
-////        while (getY() < constant.bookY + 43) {
-////            bookY1 -= 5;
-////            time.start();
-////            repaint();
-////        }
-////    }
-////    }
-////        if (up) {
-////            if (y > constant.y_up) { //самая верхняя точка 177
-////                y -= 5;
-////            } else up = false;
-////        }
-////        else {
-////            if (y < gr) {
-////                y += 5;
-////                if (y > gr) y = gr;
-////                //fall on floor
-////            }
+import java.awt.*;
+import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Random;
+import javax.imageio.ImageIO;
+import javax.swing.*;
+
+public class book_move  {
+    public BufferedImage pers;
+    public BufferedImage book;
+    public int bookY1 = 364;//147
+    public int min = 364;//454
+    public int max = 326;//376
+
+    public boolean go = false;
+
+
+    MouseListener ml = new MouseListener() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            int a=e.getX();
+            int b=e.getY();
+            System.out.println("x: " + a + " " + "y: " + b);
+
+        }
+
+        @Override
+        public void mousePressed(MouseEvent e) {    }
+
+        @Override
+        public void mouseReleased(MouseEvent e) {      }
+
+        @Override
+        public void mouseEntered(MouseEvent e) {        }
+
+        @Override
+        public void mouseExited(MouseEvent e) {     }
+
+    };
+//            if (e.getKeyCode() == KeyEvent.VK_SPACE) {
 //
 //
-//    book_move ()
-//    {
-//        try {
 //
-//            book = ImageIO.read(new File("src/img/book6at2.png"));
-//        } catch (Exception e) {
-//            throw new RuntimeException(e);
-//        }
-//
-//        bookY1 = 147; //137
-//        setSize(1795, 896);
-//        setVisible(true);
-/////        addKeyListener(kl);
-//        addMouseListener(ml);
-//        JPanel panel = new JPanel()
-//        {
-//            @Override
-//            public void paintComponent(Graphics g) {
-//                super.paintComponent(g);
-//
-//                g.drawImage(book, constant.bookX, bookY1, this); ///277
-//
-//                while (getY() > constant.bookY + 43) {
-//                    bookY1 += 5;
+//                if (y == ground) {
+//                    up=true;
 //                    time.start();
 //                    repaint();
 //                }
-//                while (getY() < constant.bookY + 43) {
-//                    bookY1 -= 5;
-//                    time.start();
-//                    repaint();
-//                }
-//
-//
 //
 //            }
-//            //
-//        };
-//        add(panel);
-//
-//    }
 //
 //
-//    public static void main(String[] args) {
-//        new book_move();
-//    }
-//
-//
-//
-//}
+//        }
+
+
+            //repaint();
+
+
+    //зачем-то таймер с которым разберемся потом
+    //setOpaque(false);      // панель прозрачная виден фон окна
+    //сама игра
+
+    /// //////////////программа
+    book_move() {
+
+        try {
+            book = ImageIO.read(new File("src/img/book6at2.png"));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+        void where_is_book () {
+            if (go) {
+                bookY1 += 5;                          // вниз
+                if (bookY1 >= min) go = false;        // дно — разворот
+            } else {
+                bookY1 -= 5;                          // вверх
+                if (bookY1 <= max) go = true;         // вершина — разворот
+            }
+        }
+
+
+
+        void draw(Graphics g) {
+            g.drawImage(book, constant.bookX, bookY1, null);
+        }
+}
