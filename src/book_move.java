@@ -9,12 +9,16 @@ import javax.swing.*;
 
 public class book_move  {
     public BufferedImage pers;
-    public BufferedImage book;
+    public BufferedImage book1, book2;
     public int bookY1 = 364;//147
-    public int min = 364;//454
-    public int max = 326;//376
+    public int bookY2 = 344;//354
+    public int min1 = 364;//454
+    public int max1 = 326;
+    public int min2 = 372;//366
+    public int max2 = 330;//350
 
-    public boolean go = false;
+    public boolean go1 = false;
+    public boolean go2 = false;
 
 
     MouseListener ml = new MouseListener() {
@@ -66,25 +70,34 @@ public class book_move  {
     book_move() {
 
         try {
-            book = ImageIO.read(new File("src/img/book6at2.png"));
+            book1 = ImageIO.read(new File("src/img/book6at2.png"));
+            book2 = ImageIO.read(new File("src/img/book1at4.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
         void where_is_book () {
-            if (go) {
+            if (go1) {
                 bookY1 += 5;                          // вниз
-                if (bookY1 >= min) go = false;        // дно — разворот
+                if (bookY1 >= min1) go1 = false;        // дно — разворот
             } else {
                 bookY1 -= 5;                          // вверх
-                if (bookY1 <= max) go = true;         // вершина — разворот
+                if (bookY1 <= max1) go1 = true;         // вершина — разворот
+            }
+            if (go2) {
+                bookY2 += 5;                          // вниз
+                if (bookY2 >= min2) go2 = false;        // дно — разворот
+            } else {
+                bookY2 -= 5;                          // вверх
+                if (bookY2 <= max2) go2 = true;         // вершина — разворот
             }
         }
 
 
 
         void draw(Graphics g) {
-            g.drawImage(book, constant.bookX, bookY1, null);
+            g.drawImage(book1, constant.bookX1, bookY1, null);
+            g.drawImage(book2, constant.bookX2, bookY2, null);
         }
 }
