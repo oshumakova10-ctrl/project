@@ -19,7 +19,7 @@ public class character extends JPanel {
     public boolean up = false;
     public BufferedImage fon;
     book_move myBook = new book_move(); //где находится книга как мы называем
-    /// ////////////нажатия
+    ///////////////нажатия
 
     public KeyListener kl = new KeyListener() {
         @Override
