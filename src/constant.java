@@ -5,6 +5,7 @@ public class constant {
     public static int bookY = 147 + character.pers.getHeight();
     public static int bookX1 = 360; //координаты книги по x
     public static int bookX2 = 471; //координаты книги по x
+    public static int bookX3 = 545; //координаты книги по x
     public static int x = 35; //сдвиг персонажа
     public static int floor = 277; //координаты пола
     public static int boox_X =147; //сдвиг по х

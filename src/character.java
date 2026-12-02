@@ -32,11 +32,13 @@ public class character extends JPanel {
             System.out.println(x);
 
             if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
-                x+=5;
-                if (x>constant.window_width) x=constant.window_width;
-                if (x==constant.window_width) {
+                int hyp_x=x+5; //hyp_x гипотетическое икс, которое возможно проверяя то что не пересякается с книгой
+                if (hyp_x>constant.window_width) hyp_x=constant.window_width;
+                if (hyp_x==constant.window_width) {
                     System.out.println("WALL");
-
+                }
+                if (!hitsBook(hyp_x, y)) {                  // там НЕТ книжки?
+                    x = hyp_x;                              // тогда шагаем
                 }
 
                 repaint();
@@ -44,11 +46,15 @@ public class character extends JPanel {
             ////.
             if (e.getKeyCode() == KeyEvent.VK_LEFT) {
                 //x--;
-                if (x<0) x=0;
-                if (x==0) {
+                int hyp_x=x-5;
+                if (hyp_x<0) hyp_x=0;
+                if (hyp_x==0) {
                     System.out.println("WALL");
                 }
-                x-=5;
+                if (!hitsBook(hyp_x, y)) {
+                    x = hyp_x;
+                }
+
                 repaint();
             }
             if (e.getKeyCode() == KeyEvent.VK_SPACE) {
@@ -76,14 +82,23 @@ public class character extends JPanel {
         public void actionPerformed(ActionEvent e) {
             int gr = ground;
             if (up) {
-                if (y > constant.y_up) { //самая верхняя точка 177
-                    y -= 5;
+                int hyp_y = y - 5;
+                if (y > constant.y_up) {
+                    if (!hitsBook(x, hyp_y)) {
+                        y = hyp_y;
+                    } else {
+                        up = false;
+                    }
                 } else up = false;
             }
             else {
                 if (y < gr) {
-                    y += 5;
+                    int hyp_y = y + 5;
+//                    y += 5;
                     if (y > gr) y = gr;
+                    if (!hitsBook(x, hyp_y)) {                  // там НЕТ книжки?
+                        y=hyp_y;                             // тогда шагаем
+                    }
                     //fall on floor
                 }
             }
@@ -120,7 +135,23 @@ public class character extends JPanel {
         public void mouseExited(MouseEvent e) {     }
 
     };
-    /// //////////////программа
+    /// //пересечение картинок
+    // проверяет: наложится ли мышка (в точке nx, ny) на книжку (в точке bx, by)?
+    boolean overlaps(int nx, int ny, int bx, int by, BufferedImage book) {
+        return nx < bx + book.getWidth() &&          // мышка левее правого края книжки
+                nx + pers.getWidth() > bx &&          // мышка правее левого края книжки
+                ny < by + book.getHeight() &&         // мышка выше нижнего края книжки
+                ny + pers.getHeight() > by;           // мышка ниже верхнего края книжки
+    }
+
+    // проверяет все книжки, пересекается ли мышка
+    boolean hitsBook(int nx, int ny) {
+        return overlaps(nx, ny, constant.bookX1, myBook.bookY1, myBook.book1) ||
+                overlaps(nx, ny, constant.bookX2, myBook.bookY2, myBook.book2) ||
+                overlaps(nx, ny, constant.bookX3, myBook.bookY3, myBook.book3);
+    }
+
+    /////////////////////программа
     character() {
 
         try {

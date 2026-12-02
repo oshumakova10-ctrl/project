@@ -23,8 +23,9 @@ public class wood_book extends JFrame {
         panel.fon = back; //передали фон панели
         setLayout(null);
         panel.setBounds(0, 0, 1795, 896);     // на всё окно
+//        panel.setBounds(0, 0, 1270, 696);
         add(panel);
-        //character panel = new character();
+//        character panel = new character();
 //        JPanel panel = new JPanel() {
 //            @Override
 //            public void paintComponent(Graphics g) {

@@ -9,16 +9,21 @@ import javax.swing.*;
 
 public class book_move  {
     public BufferedImage pers;
-    public BufferedImage book1, book2;
+    public BufferedImage book1, book2, book3;
     public int bookY1 = 364;//147
     public int bookY2 = 344;//354
+    public int bookY3 = 271;////371
     public int min1 = 364;//454
     public int max1 = 326;
     public int min2 = 372;//366
     public int max2 = 330;//350
+    public int min3 = 330;////290//411
+    public int max3 = 276;////226//266
 
     public boolean go1 = false;
     public boolean go2 = false;
+    public boolean go3 = false;
+
 
 
     MouseListener ml = new MouseListener() {
@@ -72,6 +77,7 @@ public class book_move  {
         try {
             book1 = ImageIO.read(new File("src/img/book6at2.png"));
             book2 = ImageIO.read(new File("src/img/book1at4.png"));
+            book3 = ImageIO.read(new File("src/img/book2at2.png"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -92,6 +98,13 @@ public class book_move  {
                 bookY2 -= 5;                          // вверх
                 if (bookY2 <= max2) go2 = true;         // вершина — разворот
             }
+            if (go3) {
+                bookY3 += 5;                          // вниз
+                if (bookY3 >= min3) go3 = false;        // дно — разворот
+            } else {
+                bookY3 -= 5;                          // вверх
+                if (bookY3 <= max3) go3 = true;         // вершина — разворот
+            }
         }
 
 
@@ -99,5 +112,6 @@ public class book_move  {
         void draw(Graphics g) {
             g.drawImage(book1, constant.bookX1, bookY1, null);
             g.drawImage(book2, constant.bookX2, bookY2, null);
+            g.drawImage(book3, constant.bookX3, bookY3, null);
         }
 }
