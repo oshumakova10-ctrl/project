@@ -43,7 +43,7 @@ public class character extends JPanel {
 
                 repaint();
             }
-            ////.
+            ////
             if (e.getKeyCode() == KeyEvent.VK_LEFT) {
                 //x--;
                 int hyp_x=x-5;
