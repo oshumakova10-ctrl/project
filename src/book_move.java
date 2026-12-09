@@ -113,5 +113,6 @@ public class book_move  {
             g.drawImage(book1, constant.bookX1, bookY1, null);
             g.drawImage(book2, constant.bookX2, bookY2, null);
             g.drawImage(book3, constant.bookX3, bookY3, null);
+//            System.out.println(book3.getWidth(null));
         }
 }

@@ -18,7 +18,7 @@ public class menu extends JFrame {
 //            if (e.getPoint().x >363 && e.getPoint().x <603 && e.getPoint().y >257 && e.getPoint().y >495) {
             if (a >363 && a <603 && b >257 && b <495) {
                 System.out.println("start");
-                new mouse();
+                new Main();
 //                new Main();//364 612 247 503
 
             }

@@ -83,6 +83,6 @@ public class Main extends JFrame {
     }
 
     public static void main(String[] args) {
-        new menu();
+        new wood_book();
     }
 }
