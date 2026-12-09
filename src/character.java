@@ -136,7 +136,7 @@ public class character extends JPanel {
                     }
 
 //                    if (!hitsBook(x, hyp_y)) {
-                        /// ///////////
+                        //////////////
 //                        moving(x, hyp_y);// там НЕТ книжки?
                     // тогда шагаем
                     if (moving_y(hyp_y) == 1) {
