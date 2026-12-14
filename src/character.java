@@ -14,7 +14,7 @@ public class character extends JPanel {
     public int x = 35;
     public int y = 297;//277
     public int ground = 297;
-
+    public book[] books = new book[3];
     public boolean up = false;
     public BufferedImage fon;
     book_move myBook = new book_move(); //где находится книга как мы называем
@@ -23,7 +23,7 @@ public class character extends JPanel {
     public int moving_x(int nx){
         boolean vertically = y + constant.persH > myBook.bookY1&& y < myBook.bookY1 + myBook.book1.getHeight();
 //        boolean horizontally = nx>constant.bookX1 && nx<constant.bookX1+myBook.book1.getWidth();
-               boolean horizontally = nx>constant.bookX1 && nx<constant.bookX1+myBook.book1.getWidth()+90; //50 чтобы до конца книги
+        boolean horizontally = nx>constant.bookX1 && nx<constant.bookX1+myBook.book1.getWidth()+90; //50 чтобы до конца книги
         if (vertically && horizontally) return 0;
         else return 1;
 //        if (nx>constant.bookX1) return 0;
@@ -43,6 +43,35 @@ public class character extends JPanel {
         }
         else {
             if (ny < top + myBook.book1.getHeight() && foot > top) return 0; //только барьер
+        }
+        return 1;
+//        if (ny+constant.persH>=myBook.bookY1) return 1;
+//        else return 0;
+    }
+    /// moving book 2
+    public int moving_x2(int nx){
+        boolean vertically = y + constant.persH > myBook.bookY2&& y < myBook.bookY2 + myBook.book2.getHeight();
+//        boolean horizontally = nx>constant.bookX1 && nx<constant.bookX1+myBook.book1.getWidth();
+        boolean horizontally = nx>constant.bookX2 && nx<constant.bookX2+myBook.book2.getWidth()+90; //50 чтобы до конца книги
+        if (vertically && horizontally) return 0;
+        else return 1;
+//        if (nx>constant.bookX1) return 0;
+//        else return 1;
+    }
+    public int moving_y2 (int ny){
+        boolean horizontally = x+ constant.persShift>constant.bookX2 && x+ constant.persShift<constant.bookX2+myBook.book2.getWidth()+90; //180 так как мне нужно не по ширине
+        if (horizontally==false) return 1;
+        int top = myBook.bookY2;
+        int foot = ny + constant.persH; //ноги персонажа
+//        if (foot>=top) return 0;
+        if (up==false) {
+            if (foot >= top) {
+                y = top - constant.persH;          // СТАВИМ ровно на верх книги
+                return 0;                 // падать дальше нельзя
+            }
+        }
+        else {
+            if (ny < top + myBook.book2.getHeight() && foot > top) return 0; //только барьер
         }
         return 1;
 //        if (ny+constant.persH>=myBook.bookY1) return 1;
@@ -68,7 +97,7 @@ public class character extends JPanel {
 //                if (!hitsBook(hyp_x, y)) {// там НЕТ книжки?
 //                moving(hyp_x, y);
 //                System.out.println(hyp_x);
-                if (moving_x(hyp_x+ constant.persShift)==1) x = hyp_x;                              // тогда шагаем
+                if (moving_x(hyp_x+ constant.persShift)==1 || moving_x2(hyp_x+ constant.persShift)==1) x = hyp_x;                              // тогда шагаем
 //                }
 
                 repaint();
@@ -83,7 +112,7 @@ public class character extends JPanel {
                 }
 //                if (!hitsBook(hyp_x, y)) {
 //                x = hyp_x;
-                if (moving_x(hyp_x+ constant.persShift)==1) x = hyp_x;
+                if (moving_x(hyp_x+ constant.persShift)==1 || moving_x2(hyp_x+ constant.persShift)==1) x = hyp_x;
 //                }
 
                 repaint();
@@ -118,7 +147,7 @@ public class character extends JPanel {
 
                 int hyp_y = y - 5;
                 if (y > constant.y_up) {
-                    if (moving_y(hyp_y) == 1) y = hyp_y;
+                    if (moving_y(hyp_y) == 1 || moving_y2(hyp_y) == 1) y = hyp_y;
                     else up = false;
                 }
                     else {
@@ -139,7 +168,7 @@ public class character extends JPanel {
                         //////////////.
 //                        moving(x, hyp_y);// там НЕТ книжки?
                     // тогда шагаем
-                    if (moving_y(hyp_y) == 1) {
+                    if (moving_y(hyp_y) == 1 || moving_y2(hyp_y) == 1) {
                         y = hyp_y;                // свободно? падаем
                     }
 //                    }
