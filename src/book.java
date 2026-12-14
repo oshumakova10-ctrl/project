@@ -20,7 +20,7 @@ public class book {
         width= img.getWidth();
         height= img.getHeight();
     }
-    //
+    ///
 
     public void move(int mn, int mx)
     {
