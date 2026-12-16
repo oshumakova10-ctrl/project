@@ -4,7 +4,7 @@ public class constant {
     public static int y_up = 157; //127 //самая верхняя точка прыжка
     ////
     public static int ground = 297;
-    public static int persShift = 180;
+    public static int persShift = 280;//180
     public static int bookY = 147 + character_1.pers.getHeight();
     public static int bookX1 = 360; //координаты книги по x
     public static int bookX2 = 471; //координаты книги по x

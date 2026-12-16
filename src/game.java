@@ -88,8 +88,13 @@ public class game extends JPanel {
 //                moving(hyp_x, y);
 //                System.out.println(hyp_x);
                     if (moving_x(hyp_x + constant.persShift, book1, constant.bookX1) == 1
-                            || moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1)
-                        pers.x = hyp_x;   // тогда шагаем
+                            && moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1
+                            && moving_x(hyp_x + constant.persShift, book3, constant.bookX3) == 1)
+                        pers.x = hyp_x;
+////////
+//                    if (moving_x(hyp_x + constant.persShift, book1, constant.bookX1) == 1
+//                            || moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1)
+//                        pers.x = hyp_x;   // тогда шагаем
 //                }
 
                     repaint();
@@ -103,7 +108,12 @@ public class game extends JPanel {
                         System.out.println("WALL");
                     }
                     if (moving_x(hyp_x + constant.persShift, book1, constant.bookX1) == 1
-                            || moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1) pers.x = hyp_x;
+                            && moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1
+                            && moving_x(hyp_x + constant.persShift, book3, constant.bookX3) == 1)
+                        pers.x = hyp_x;
+                    /// ////////
+//                    if (moving_x(hyp_x + constant.persShift, book1, constant.bookX1) == 1
+//                            || moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1) pers.x = hyp_x;
 
 //                }
 
@@ -138,8 +148,15 @@ public class game extends JPanel {
 
                     int hyp_y = pers.y - 5;
                     if (pers.y > constant.y_up) {
+                        /// ///////
                         if (moving_y(hyp_y, book1, constant.bookX1) == 1
-                                || moving_y(hyp_y, book2, constant.bookX2) == 1) pers.y = hyp_y;
+                                && moving_y(hyp_y, book2, constant.bookX2) == 1
+                                && moving_y(hyp_y, book3, constant.bookX3) == 1) {
+                            pers.y = hyp_y; //свободно — падаем
+                        }
+
+//                        if (moving_y(hyp_y, book1, constant.bookX1) == 1
+//                                || moving_y(hyp_y, book2, constant.bookX2) == 1) pers.y = hyp_y;
                         else up = false;
                     }
                     else {
@@ -152,10 +169,16 @@ public class game extends JPanel {
                 if (pers.y < gr) {
                     int hyp_y = pers.y + 5;
                     if (hyp_y > gr) hyp_y = gr;
+//                    if (moving_y(hyp_y, book1, constant.bookX1) == 1
+//                            || moving_y(hyp_y, book2, constant.bookX2) == 1) {
+//                        pers.y = hyp_y; //свободно — падаем
+//                    }
                     if (moving_y(hyp_y, book1, constant.bookX1) == 1
-                            || moving_y(hyp_y, book2, constant.bookX2) == 1) {
+                            && moving_y(hyp_y, book2, constant.bookX2) == 1
+                            && moving_y(hyp_y, book3, constant.bookX3) == 1) {
                         pers.y = hyp_y; //свободно — падаем
                     }
+
                 }
             }
             repaint();

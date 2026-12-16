@@ -44,14 +44,6 @@ public class book {
     }
     ///
     public boolean Stand_on_book (character pers) {
-//        ///вставить позже!!!////////////////
-////        int mouseBottom = mouse.y + mouse.height;
-////        boolean onTop = Math.abs(mouseBottom - this.y) <= 5;
-////
-////        boolean above = mouse.x + mouse.width > this.x && mouse.x < this.x + this.width;
-////
-////        return onTop && above;
-    ///
         int foot = pers.y + pers.height;
         boolean onTop = Math.abs(foot - this.y) <= 5;
         boolean above = pers.x + pers.width > this.x && pers.x < this.x + this.width;
