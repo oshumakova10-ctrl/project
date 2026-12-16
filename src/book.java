@@ -42,7 +42,7 @@ public class book {
             }
         }
     }
-    ///
+    ///.
     public boolean Stand_on_book (character pers) {
         int foot = pers.y + pers.height;
         boolean onTop = Math.abs(foot - this.y) <= 5;
