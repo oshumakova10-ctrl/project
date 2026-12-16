@@ -1,9 +1,6 @@
 import java.awt.*;
-import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Random;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
@@ -19,7 +16,7 @@ public class wood_book extends JFrame {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        character panel = new character();
+        character_1 panel = new character_1();
         panel.fon = back; //передали фон панели
         setLayout(null);
         panel.setBounds(0, 0, 1795, 896);     // на всё окно
