@@ -11,7 +11,7 @@ public class game extends JPanel {
     book book2 = new book(constant.bookX2, constant.bookY2, "src/img/book1at4.png", constant.book2Top, constant.book2Bottom);
     book book3 = new book(constant.bookX3, constant.bookY3, "src/img/book2at2.png", constant.book3Top, constant.book3Bottom);
     public book[] books = new book[3];
-    for (int i=0; i<3> ;i++) {
+    for (int i=0; i<3; i++) {
         /////////
     }
 
