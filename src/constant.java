@@ -3,6 +3,7 @@ public class constant {
     public static int window_width = 1547; //самая правая точка полки
     public static int y_up = 157; //127 //самая верхняя точка прыжка
     ////
+    public static int smesh = 90;
     public static int ground = 297;
     public static int persShift = 280;//180
     public static int bookY = 147 + character_1.pers.getHeight();

@@ -4,15 +4,17 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 
 public class book {
-    public int x,y,height,width;
+    public int x,y,height,width,top, down;
     public BufferedImage img;
     int  direction; //направление
 
-    public book(int x_coord, int y_coord, String way)
+    public book(int x_coord, int y_coord, String way, int book_top, int book_down)
     { //инструкция по передче данных для книги и как мы все делаем
         direction = 1;
         x= x_coord;
         y = y_coord;
+        top = book_top;
+        down = book_down;
         try {
             img = ImageIO.read(new File(way));
         } catch (Exception e) {
@@ -27,8 +29,8 @@ public class book {
         if (direction==1)
         {
             y+=5;
-            if (y >= mx) {
-                y = mx;
+            if (y >= top) {
+                y = top;
                 direction = 0;
             }
         }
@@ -36,8 +38,8 @@ public class book {
         {
             y-=5;
             y -= 5;
-            if (y <= mn) {
-                y = mn;
+            if (y <= down) {
+                y = down;
                 direction = 1;
             }
         }

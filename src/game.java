@@ -7,12 +7,17 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 public class game extends JPanel {
     character pers = new character(constant.x, constant.ground, "src/img/mouse_mini1.png");
-    book book1 = new book(constant.bookX1, constant.bookY1, "src/img/book6at2.png");
-    book book2 = new book(constant.bookX2, constant.bookY2, "src/img/book1at4.png");
-    book book3 = new book(constant.bookX3, constant.bookY3, "src/img/book2at2.png");
+    book book1 = new book(constant.bookX1, constant.bookY1, "src/img/book6at2.png", constant.book1Top, constant.book1Bottom);
+    book book2 = new book(constant.bookX2, constant.bookY2, "src/img/book1at4.png", constant.book2Top, constant.book2Bottom);
+    book book3 = new book(constant.bookX3, constant.bookY3, "src/img/book2at2.png", constant.book3Top, constant.book3Bottom);
+    public book[] books = new book[3];
+    for (int i=0; i<3> ;i++) {
+        /////////
+    }
+
+
     public boolean up = false;
     public BufferedImage fon;
-//}
 //public class game {
 //        public character pers;
 //        public boolean go = false;
@@ -26,7 +31,7 @@ public class game extends JPanel {
         public int moving_x(int nx, book b, int bookX){
 //            boolean vertically = character_new.y + constant.persH > myBook.bookY1&& y < myBook.bookY1 + myBook.book1.getHeight();
             boolean vertically = pers.y + pers.height > b.y && pers.y < b.y + b.height;
-            boolean horizontally = nx>bookX && nx<bookX + b.width + 90; //90 чтобы до конца книги
+            boolean horizontally = nx>bookX && nx<bookX + b.width + constant.smesh; //90 чтобы до конца книги
             if (vertically && horizontally) return 0;
             else return 1;
 //        if (nx>constant.bookX1) return 0;
@@ -34,7 +39,7 @@ public class game extends JPanel {
         }
         public int moving_y(int ny, book b, int bookX) {
             boolean horizontally = pers.x + constant.persShift > bookX
-                    && pers.x + constant.persShift < bookX + b.width + 90;
+                    && pers.x + constant.persShift < bookX + b.width + constant.smesh;
             if (!horizontally) return 1;
             int top = b.y;
             int foot = ny + pers.height; //ноги персонажа
@@ -108,8 +113,8 @@ public class game extends JPanel {
                         System.out.println("WALL");
                     }
                     if (moving_x(hyp_x + constant.persShift, book1, constant.bookX1) == 1
-                            && moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1
-                            && moving_x(hyp_x + constant.persShift, book3, constant.bookX3) == 1)
+                            || moving_x(hyp_x + constant.persShift, book2, constant.bookX2) == 1
+                            || moving_x(hyp_x + constant.persShift, book3, constant.bookX3) == 1)
                         pers.x = hyp_x;
                     /// ////////
 //                    if (moving_x(hyp_x + constant.persShift, book1, constant.bookX1) == 1
@@ -144,14 +149,25 @@ public class game extends JPanel {
                 book1.move(constant.book1Top, constant.book1Bottom);
                 book2.move(constant.book2Top, constant.book2Bottom);
                 book3.move(constant.book3Top, constant.book3Bottom);
+                ///////
+                //////////////
+                ////////////
+                ///////////////
+                ////////////////
+                /////////
+                ///////////
+                ////////////
+                if (book1.Stand_on_book(pers))
+                {
+                    pers.y= book1.y+pers.height;
+                }
                 if (up) {
-
                     int hyp_y = pers.y - 5;
                     if (pers.y > constant.y_up) {
                         /// ///////
                         if (moving_y(hyp_y, book1, constant.bookX1) == 1
-                                && moving_y(hyp_y, book2, constant.bookX2) == 1
-                                && moving_y(hyp_y, book3, constant.bookX3) == 1) {
+                                || moving_y(hyp_y, book2, constant.bookX2) == 1
+                                || moving_y(hyp_y, book3, constant.bookX3) == 1) {
                             pers.y = hyp_y; //свободно — падаем
                         }
 
